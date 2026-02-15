@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background-image: url('image_1.png'); /* Tu foto de fondo */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* --- SECCIÓN 1: TARJETA DE INICIO --- */
+        #initial-card {
+            background-color: rgba(216, 245, 235, 0.95);
+            padding: 40px 30px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 350px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-align: center;
+            transition: opacity 0.5s ease-out;
+        }
+
+        .icon-container {
+            width: 50px; height: 50px;
+            background-color: rgba(255, 255, 255, 0.6);
+            border-radius: 50%; display: flex;
+            justify-content: center; align-items: center;
+            margin: 0 auto 15px auto; font-size: 24px;
+        }
+
+        h1.intro-title {
+            color: #d6336c;
+            font-size: 20px;
+            margin-bottom: 25px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .input-field {
+            width: 100%; padding: 12px 15px; margin-bottom: 15px;
+            border: 1px solid rgba(0,0,0,0.1); border-radius: 8px;
+            background-color: rgba(255, 255, 255, 0.7);
+            box-sizing: border-box; font-family: 'Poppins', sans-serif;
+            color: #333; outline: none;
+        }
+
+        .pink-btn {
+            width: 100%; padding: 12px;
+            background-color: #d6336c; color: white;
+            border: none; border-radius: 25px;
+            font-size: 16px; font-weight: 600; cursor: pointer;
+            margin-top: 10px; transition: transform 0.2s, background 0.3s;
+            box-shadow: 0 4px 10px rgba(214, 51, 108, 0.3);
+        }
+        .pink-btn:hover { background-color: #c2185b; transform: scale(1.02); }
+
+        /* --- SECCIÓN 2: LA SORPRESA --- */
+        #surprise-section {
+            display: none;
+            text-align: center;
+            color: white;
+            padding: 30px 20px;
+            max-width: 600px;
+            background-color: rgba(0, 0, 0, 0.6);
+            border-radius: 20px;
+            margin: 20px;
+            max-height: 90vh;
+            overflow-y: auto;
+            backdrop-filter: blur(5px);
+        }
+
+        .fade-in-slow {
+            animation: fadeInAnimation 3s ease-in forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeInAnimation {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .days-text {
+            font-size: 24px; font-weight: 600; color: #ffcad4; margin-bottom: 10px;
+        }
+
+        #counter {
+            font-size: 80px; font-weight: 800; color: #fff;
+            text-shadow: 0 0 20px #d6336c; line-height: 1; margin-bottom: 40px;
+        }
+
+        #envelope-container { margin: 30px auto; transition: opacity 0.5s; }
+        
+        .envelope-img {
+            width: 200px; max-width: 80%; height: auto;
+            display: block; margin: 0 auto 20px auto;
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.3));
+            cursor: pointer; transition: transform 0.3s;
+        }
+        .envelope-img:hover { transform: rotate(-5deg) scale(1.05); }
+
+        #letter-content {
+            display: none;
+            background-color: rgba(255, 255, 255, 0.95);
+            color: #333; padding: 30px; border-radius: 15px;
+            text-align: left; line-height: 1.8; font-size: 16px;
+            margin-top: 20px; box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+        .fade-in-fast { animation: fadeInAnimation 1.5s ease-in forwards; opacity: 0; }
+
+        .final-footer {
+            margin-top: 40px; font-size: 28px; font-weight: 800;
+            color: #d6336c; text-align: center;
+            text-transform: uppercase; line-height: 1.2;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="musica_fondo.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="card" id="initial-card">
+        <div class="icon-container">💌</div>
+        <h1 class="intro-title">Una sorpresa para la mujer más hermosa del mundo 💖</h1>
+        <form onsubmit="comenzarSorpresa(event)">
+            <input type="text" class="input-field" placeholder="Escribe tu nombre" required>
+            <input type="text" class="input-field" placeholder="¿Dónde nos vimos por primera vez?" required>
+            <input type="text" class="input-field" placeholder="¿Qué número es nuestra fecha?" required>
+            <input type="text" class="input-field" placeholder="Escribe tu color favorito" required>
+            <button type="submit" class="pink-btn">Entrar</button>
+        </form>
+    </div>
+
+    <div id="surprise-section">
+        <div class="fade-in-slow">
+            <p class="days-text">428 días amando a la mejor novia del mundo</p>
+        </div>
+        <div id="counter">428</div>
+        <div id="envelope-container">
+            <img src="image_2.png" alt="Sobre sorpresa" class="envelope-img" onclick="abrirCarta()">
+            <button class="pink-btn" style="max-width: 200px;" onclick="abrirCarta()">Presióname</button>
+        </div>
+
+        <div id="letter-content">
+            <h3>Hola mi amor ❤️</h3>
+            <p>¿Cómo estás mi princesa hermosa? No sabes lo feliz que estoy escribiéndote esto. Ya cumplimos 1 año y 2 meses, más de 428 días juntos, y de verdad que cada uno de esos días ha sido un regalo para mí. Me emociona demasiado pensar en todo lo que hemos vivido, en cada risa, cada abrazo, cada beso y hasta en los momentos difíciles que nos hicieron más fuertes. De verdad, mi amor, estar contigo es lo mejor que me ha pasado en la vida.</p>
+            <p>A veces me pongo a pensar en cómo empezó todo y no puedo evitar sonreír como tonto. Nunca imaginé que esa persona tan hermosa, tan especial y tan increíble iba a convertirse en mi todo. Porque sí, tú eres mi todo. Eres mi inspiración en cada cosa que hago, en cada meta que quiero cumplir, en cada sueño que tengo. Cuando pienso en el futuro, siempre estás tú ahí, a mi lado, agarrándome la mano.</p>
+            <p>Te amo tal y como eres. Amo tu forma de ser, tu risa, tu mirada, tu manera de hablar, incluso esas pequeñas cosas que a veces ni tú notas pero que para mí son perfectas. Me encanta todo de ti, y no exagero cuando digo que eres lo que más amo en esta vida. Eres mi princesa, y siempre voy a cuidarte porque hacerte feliz es lo que más quiero en este mundo.</p>
+            <p>Gracias por estos 1 año y 2 meses llenos de amor. Gracias por aguantarme, por entenderme, por apoyarme cuando lo necesito. Gracias por creer en mí incluso cuando yo mismo dudo. Tú me das fuerzas, me motivas a ser mejor hombre, mejor persona. Quiero ser el hombre que te haga feliz todos los días, el que te saque sonrisas cuando estés triste, el que te abrace fuerte cuando tengas miedo, el que siempre esté para ti pase lo que pase.</p>
+            <p>De verdad, mi amor, no hay nada que me haga más feliz que estar contigo. Contigo todo es más bonito, más divertido, más especial. Hasta los días normales se vuelven increíbles si los paso a tu lado. Y no sabes lo orgulloso que me siento de tener a una mujer tan hermosa, tan fuerte y tan maravillosa como tú.</p>
+            <p>Quiero que cumplamos todas nuestras metas juntos. Quiero crecer contigo, aprender contigo, celebrar cada logro contigo. Quiero que cuando miremos atrás dentro de muchos años podamos decir: “valió la pena cada segundo”. Porque yo estoy seguro que lo nuestro vale oro, vale cada esfuerzo y cada momento.</p>
+            <p>Eres la mujer de mis sueños, la que siempre había deseado, la que quiero en mi presente y en mi futuro. No quiero imaginar mi vida sin ti, porque ya eres parte de mí. Te amo tanto que a veces siento que el corazón me va a explotar de tanto amor que tengo por ti. Y lo mejor de todo es que cada día te amo más, más fuerte, más profundo.</p>
+            <p>Prometo seguir luchando por nosotros, seguir cuidándote, seguir demostrándote cuánto te amo. Prometo no rendirme nunca contigo, porque lo nuestro es real y es hermoso. Y si algún día las cosas se ponen difíciles, quiero que recuerdes que aquí estoy yo, tu novio que te ama con todo su corazón y que daría todo por verte feliz.</p>
+            <p>Feliz 1 año y 2 meses, mi amor. Gracias por existir, gracias por elegirme, gracias por hacerme el hombre más feliz del mundo. Que vengan muchos meses más, muchos años más, toda una vida juntos si Dios quiere.</p>
+            <p>Te amo con toda mi alma, mi princesa hermosa. 💕</p>
+            
+            <h2 class="final-footer">Feliz aniversario mi amor te ama el amor de tu vida : Carlitos</h2>
+        </div>
+    </div>
+
+    <script>
+        function comenzarSorpresa(event) {
+            event.preventDefault(); 
+            
+            // 1. REPRODUCIR MÚSICA AHORA (Al hacer clic es seguro)
+            var audio = document.getElementById("bg-music");
+            audio.volume = 0.5; // Volumen al 50%
+            audio.play().catch(function(error) {
+                console.log("Error al reproducir: ", error);
+                alert("No pudimos reproducir la música automáticamente, pero la sorpresa continúa ❤️");
+            });
+
+            // 2. Ocultar tarjeta y mostrar sorpresa
+            document.getElementById('initial-card').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('initial-card').style.display = 'none';
+                document.getElementById('surprise-section').style.display = 'block';
+                
+                // Arrancar el contador
+                animarContador();
+            }, 500);
+        }
+
+        function animarContador() {
+            let inicio = 428;
+            let fin = 0;
+            let duracion = 5000; // 5 segundos
+            let rango = inicio - fin;
+            let tiempoActual = 0;
+            let incremento = 20; // Actualizar cada 20ms
+            
+            let timer = setInterval(function() {
+                tiempoActual += incremento;
+                // Calculo matemático para bajar el numero
+                let paso = Math.floor(inicio - (rango * (tiempoActual / duracion)));
+                
+                if (paso < 0) { paso = 0; }
+                document.getElementById("counter").innerHTML = paso;
+
+                if (tiempoActual >= duracion) {
+                    clearInterval(timer);
+                    document.getElementById("counter").innerHTML = 0;
+                }
+            }, incremento);
+        }
+
+        function abrirCarta() {
+            document.getElementById('envelope-container').style.display = 'none';
+            var carta = document.getElementById('letter-content');
+            carta.style.display = 'block';
+            carta.classList.add('fade-in-fast');
+            carta.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
